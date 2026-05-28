@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalculatorSoup Clone - Enhanced</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            display: flex; justify-content: center; align-items: flex-start;
+            min-height: 100vh; background-color: #ffffff; font-family: Arial, sans-serif;
+        }
+        .calc-container {
+            background-color: #eeeeee; padding: 10px; border: 1px solid #bbbbbb;
+            border-radius: 2px; width: 100%; max-width: 400px;
+        }
+        #display {
+            width: 100%; height: 60px; font-size: 36px; text-align: right;
+            padding: 10px; margin-bottom: 10px; border: 1px solid #999;
+            background: white; color: #000;
+        }
+        .grid { display: grid; gap: 4px; }
+        button {
+            width: 100%; height: 60px; font-size: 19px; border: 1px solid #ccc;
+            cursor: pointer; background: #ffffff; color: #000; outline: none;
+        }
+        button:active { background-color: #f0f0f0; }
+        .btn-gray { background-color: #cccccc; border-color: #bbb; }
+        .btn-orange { background-color: #ffc107; font-weight: bold; border-color: #e0a800; }
+
+        .e1 { grid-area: e1; } .e2 { grid-area: e2; }
+        .e3 { grid-area: e3; } .e4 { grid-area: e4; }
+        .n7 { grid-area: n7; } .n8 { grid-area: n8; } .n9 { grid-area: n9; } 
+        .div { grid-area: div; } .R2 { grid-area: R2; }
+        .n4 { grid-area: n4; } .n5 { grid-area: n5; } .n6 { grid-area: n6; } 
+        .mul { grid-area: mul; } .R0 { grid-area: R0; }
+        .pi { grid-area: pi; } .sq { grid-area: sq; } .n1 { grid-area: n1; } 
+        .n2 { grid-area: n2; } .n3 { grid-area: n3; } .sub { grid-area: sub; } .CE { grid-area: CE; }
+        .rt { grid-area: rt; } .pc { grid-area: pc; } .n0 { grid-area: n0; } 
+        .dot { grid-area: dot; } .pls { grid-area: pls; } .add { grid-area: add; } .equ { grid-area: equ; }
+
+        @media (max-width: 599px) {
+            .grid {
+                grid-template-columns: repeat(4, 1fr);
+                grid-template-areas:
+                    "e1 e2 e3 e4"
+                    "CE rt pc div"
+                    "n7 n8 n9 mul"
+                    "n4 n5 n6 sub"
+                    "n1 n2 n3 add"
+                    "n0 dot pls equ"
+                    "pi sq R2 R0";
+            }
+        }
+
+        @media (min-width: 600px) {
+            body { align-items: center; padding: 20px; }
+            .calc-container { width: auto; max-width: none; }
+            .grid {
+                grid-template-columns: repeat(7, 65px);
+                grid-template-areas:
+                    "e1 e2 n7 n8 n9 div R2"
+                    "e3 e4 n4 n5 n6 mul R0"
+                    "pi sq n1 n2 n3 sub CE"
+                    "rt pc n0 dot pls add equ";
+            }
+            button { height: 65px; }
+        }
+
+        .logo-text {
+            display: block;
+            text-align: right;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 10px;
+        }
+        .logo-text span { color: blue; }
+    </style>
+</head>
+<body>
+
+<div class="calc-container">
+    <input type="text" id="display" value="0" readonly>
+    
+    <div class="grid">
+        <button class="btn-gray e1" onclick="special('reciprocal')">1/x</button>
+        <button class="btn-gray e2" onclick="special('abs')">|x|</button>
+        <button class="btn-gray e3" onclick="special('e')">e</button>
+        <button class="btn-gray e4" onclick="special('log')">log</button>
+
+        <button class="btn-gray CE" onclick="clearDisplay()">CE</button>
+        <button class="btn-gray rt" onclick="special('sqrt')">√x</button>
+        <button class="btn-gray pc" onclick="special('percent')">%</button>
+        <button class="btn-gray pi" onclick="special('pi')">π</button>
+        <button class="btn-gray sq" onclick="special('sq')">x²</button>
+        <button class="btn-gray R2" onclick="round(2)">R2</button>
+        <button class="btn-gray R0" onclick="round(0)">R0</button>
+
+        <button class="n7" onclick="addNum('7')">7</button>
+        <button class="n8" onclick="addNum('8')">8</button>
+        <button class="n9" onclick="addNum('9')">9</button>
+        <button class="btn-orange div" onclick="setOp('/')">÷</button>
+
+        <button class="n4" onclick="addNum('4')">4</button>
+        <button class="n5" onclick="addNum('5')">5</button>
+        <button class="n6" onclick="addNum('6')">6</button>
+        <button class="btn-orange mul" onclick="setOp('*')">×</button>
+
+        <button class="n1" onclick="addNum('1')">1</button>
+        <button class="n2" onclick="addNum('2')">2</button>
+        <button class="n3" onclick="addNum('3')">3</button>
+        <button class="btn-orange sub" onclick="setOp('-')">-</button>
+
+        <button class="n0" onclick="addNum('0')">0</button>
+        <button class="dot" onclick="addNum('.')">.</button>
+        <button class="pls" onclick="special('plusminus')">+/-</button>
+        <button class="btn-orange add" onclick="setOp('+')">+</button>
+        <button class="btn-orange equ" onclick="calculate()">=</button>
+    </div>
+    <div class="calc-footer">
+        <div class="logo-text">20233070<span>이시훈</span></div>
+    </div>
+</div>
+
+<script>
+    let currentVal = '0';
+    let prevVal = '';
+    let operator = null;
+    let shouldResetScreen = false;
+
+    const display = document.getElementById('display');
+
+    function updateDisplay() {
+        display.value = currentVal;
+    }
+
+    function addNum(num) {
+        if (currentVal === '0' || shouldResetScreen) {
+            currentVal = num;
+            shouldResetScreen = false;
+        } else {
+            if (num === '.' && currentVal.includes('.')) return;
+            currentVal += num;
+        }
+        updateDisplay();
+    }
+
+    function setOp(op) {
+        if (operator !== null) calculate();
+        prevVal = currentVal;
+        operator = op;
+        shouldResetScreen = true;
+    }
+
+    function calculate() {
+        if (operator === null || shouldResetScreen) return;
+        let result;
+        const prev = parseFloat(prevVal);
+        const current = parseFloat(currentVal);
+
+        switch (operator) {
+            case '+': result = prev + current; break;
+            case '-': result = prev - current; break;
+            case '*': result = prev * current; break;
+            case '/': result = current === 0 ? 'Error' : prev / current; break;
+            default: return;
+        }
+
+        currentVal = String(result);
+        operator = null;
+        shouldResetScreen = true;
+        updateDisplay();
+    }
+
+    function clearDisplay() {
+        currentVal = '0';
+        prevVal = '';
+        operator = null;
+        shouldResetScreen = false;
+        updateDisplay();
+    }
+
+    function special(type) {
+        let val = parseFloat(currentVal);
+        switch (type) {
+            case 'sqrt': val = Math.sqrt(val); break;
+            case 'sq': val = val * val; break;
+            case 'percent': val = val / 100; break;
+            case 'pi': val = Math.PI; break;
+            case 'plusminus': val = val * -1; break;
+            // 새로 추가된 로직
+            case 'reciprocal': val = 1 / val; break;
+            case 'abs': val = Math.abs(val); break;
+            case 'e': val = Math.E; break;
+            case 'log': val = Math.log10(val); break;
+        }
+        currentVal = String(val);
+        updateDisplay();
+    }
+
+    function round(decimals) {
+        let val = parseFloat(currentVal);
+        if (!isNaN(val)) {
+            currentVal = String(val.toFixed(decimals));
+            updateDisplay();
+        }
+    }
+</script>
+
+</body>
+</html>
